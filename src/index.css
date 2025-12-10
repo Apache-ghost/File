@@ -1,0 +1,105 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 20px !important;
+    font-family: 'Roboto', sans-serif !important;
+}
+.App {
+    margin: 0;
+    padding: 0;
+    border: none;
+    width: 100%;
+    height: auto;
+}
+@media only screen and (max-width: 767px) {
+    .App {
+        width: 100%;
+        height: auto;
+    }
+} */
+
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 20px !important;
+    font-family: 'Roboto', sans-serif !important;
+   background: linear-gradient(135deg, #ffffff 0%, #ffffff 50%, #ffffff 100%);
+    position: relative;
+    min-height: 100vh;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://img2.baidu.com/it/u=943174979,2227863668&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=558');
+
+    background-size: 600px 600px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    filter: blur(4px);
+    opacity: 0.15;
+    z-index: -2;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 20%, rgba(26, 35, 126, 0.1) 50%, rgba(26, 35, 126, 0.2) 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.App {
+    margin: 0;
+    padding: 0;
+    border: none;
+    width: 100%;
+    height: auto;
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(1px);
+    min-height: 100vh;
+}
+
+/* Add subtle pattern overlay */
+.App::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255, 143, 0, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(255, 143, 0, 0.03) 0%, transparent 50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media only screen and (max-width: 767px) {
+    .App {
+        width: 100%;
+        height: auto;
+    }
+    
+    body::before {
+        background-size: 400px 400px;
+    }
+}

@@ -1,0 +1,293 @@
+/* NavBar Styles */
+.navbar {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand h2 {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-item {
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Navigation Items */
+.me-auto {
+  margin-left: var(--space-lg) !important;
+}
+
+.Nav-item {
+  margin: 0 var(--space-sm);
+}
+
+.Nav-elements {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  cursor: pointer;
+  font-family: var(--font-primary);
+}
+
+.Nav-elements::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 100%);
+  transition: var(--transition-normal);
+}
+
+.Nav-elements:hover {
+  color: white;
+  background: rgba(255, 110, 64, 0.2);
+  transform: translateY(-2px);
+}
+
+.Nav-elements:hover::before {
+  left: 100%;
+}
+
+/* Dropdown Styling */
+.dropdown-toggle::after {
+  margin-left: var(--space-xs);
+  border-top-color: rgba(255, 255, 255, 0.8);
+  transition: var(--transition-fast);
+}
+
+.dropdown-toggle:hover::after {
+  border-top-color: white;
+}
+
+.dropdown-menu {
+  background: rgba(30, 61, 89, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  padding: var(--space-sm);
+  min-width: 220px;
+  margin-top: var(--space-sm);
+  animation: dropdownFadeIn 0.3s ease-out;
+}
+
+.dropdown-item {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  border: none;
+  background: none;
+  margin-bottom: var(--space-xs);
+}
+
+.dropdown-item:hover {
+  background: rgba(255, 110, 64, 0.2);
+  color: white;
+  transform: translateX(5px);
+}
+
+.dropdown-item a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.dropdown-item:last-child {
+  margin-bottom: 0;
+}
+
+.dropdown-divider {
+  margin: var(--space-sm) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  background: none;
+  height: 1px;
+  border-bottom: none;
+}
+
+/* Logout Item Special Styling */
+.dropdown-item:last-child span {
+  color: #ff6b6b !important;
+  font-weight: 600;
+}
+
+.dropdown-item:last-child:hover {
+  background: rgba(255, 107, 107, 0.2);
+}
+
+/* Animations */
+@keyframes dropdownFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    padding: var(--space-sm) var(--space-md);
+  }
+  
+  .Brand {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .Nav-elements {
+    padding: var(--space-xs) var(--space-md);
+    font-size: 0.9rem;
+  }
+  
+  .dropdown-menu {
+    min-width: 180px;
+  }
+}
+
+/* Navbar Background on Scroll */
+.Navbar.scrolled {
+  background: rgba(30, 61, 89, 0.98);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Navigation Active States */
+.Nav-item.active .Nav-elements {
+  background: rgba(255, 110, 64, 0.3);
+  color: white;
+}
+
+/* Enhanced Glass Effect */
+.Navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(30, 61, 89, 0.9) 0%, 
+    rgba(118, 75, 162, 0.8) 100%);
+  z-index: -1;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.Nav-item {
+    margin: 0 0.5rem;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.Nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #1e3d59;
+    transition: width 0.3s ease;
+}
+
+.Nav-item:hover::after {
+    width: 100%;
+}
+
+.Nav-elements {
+    color: #1e3d59;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+@media only screen and (max-width: 767px) {
+    .Nav-item {
+        display: none;
+    }
+} */
+
+
+.Brand {
+    border: 2px solid #ff8f00; /* Orange border from logo */
+    border-radius: 50%;
+    padding: 5px;
+    background-color: #f5f5dc; /* Light beige background like logo */
+}
+.Nav-item {
+    margin-left: 30px;
+    border-bottom: none;
+}
+.Nav-item:hover {
+    border-top: 1.5px solid #ff8f00; /* Orange hover border */
+}
+.Nav-elements {
+    color: #1a237e; /* Navy blue from logo */
+    font-size: 25px;
+    margin-bottom: 0;
+    font-weight: 600;
+}
+.Nav-elements:hover {
+    color: #ff8f00; /* Orange on hover */
+}
+@media only screen and (max-width: 767px) {
+    .Nav-item {
+        display: none;
+    }
+}
